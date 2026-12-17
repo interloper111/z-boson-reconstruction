@@ -1,0 +1,23 @@
+# Local Python environment
+.venv/
+
+# Python-generated files
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Test and analysis caches
+.pytest_cache/
+.pylint.d/
+.coverage
+
+# macOS metadata
+.DS_Store
+
+# Downloaded collision data
+data/raw/*.csv
+
+# Generated analysis outputs
+results/*.png
+results/*.pdf
+results/*.csv
