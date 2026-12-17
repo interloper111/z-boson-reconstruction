@@ -41,7 +41,8 @@ and momentum components.
 
 ## Results
 
-![Reconstructed dimuon invariant mass](results/z_mass_histogram.png)
+<img width="2000" height="1200" alt="z_mass_histogram" src="https://github.com/user-attachments/assets/866896fb-e684-4041-af7d-8f342f49ac1d" />
+
 
 The reconstructed invariant mass distribution exhibits a
 resonance near the established Z boson mass of
