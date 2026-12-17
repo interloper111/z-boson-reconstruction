@@ -1,119 +1,157 @@
-
 # Reconstructing the Z Boson from CERN Open Data
 
-## Project overview
+## Overview
 
-This project reconstructs the invariant mass of pairs of muons recorded by the CMS experiment at CERN.
+This project reconstructs the invariant mass of muon pairs
+recorded by the CMS experiment at CERN using Python.
 
-The objective is to identify the mass-distribution region associated with the decay
+The objective is to identify the resonance associated with
+the decay of the Z boson into a muon-antimuon pair:
 
-\[
-Z^0\rightarrow\mu^+\mu^-.
-\]
-
-The application is implemented in Python 3 and is intended as an educational exercise in particle physics and scientific software engineering.
-
-## Dataset
-
-The project uses the CMS educational dimuon dataset recorded in 2010.
-
-Source: CERN Open Data Portal, record 303.
-
-Citation:
-
-McCauley, Thomas (2014). *Events with two muons from 2010*. CERN Open Data Portal. DOI: 10.7483/OPENDATA.CMS.4M97.3SQ9.
-
-The dataset is intended for education and outreach rather than precision physics analysis.
+$$
+Z^0 \rightarrow \mu^+ + \mu^-
+$$
 
 ## Physics
 
-The invariant mass is calculated using the combined four-momentum of two reconstructed muons:
+The relativistic energy-momentum relation in natural
+units ($c=1$) is
 
-\[
-M^2=(E_1+E_2)^2-|\mathbf p_1+\mathbf p_2|^2
-\]
+$$
+E^2 = |\mathbf{p}|^2 + m^2
+$$
 
-in natural units.
+The invariant mass of a two-particle system is obtained
+from the sum of the individual four-momenta:
 
-The application selects opposite-charge muon pairs, calculates their invariant masses and produces a histogram.
+$$
+M^2 = (p_1^\mu + p_2^\mu)(p_{1\mu} + p_{2\mu})
+$$
 
-## Requirements
+Expanding this expression gives
 
-- Python 3.11 or later
-- NumPy
-- Matplotlib
-- pytest
-- Pylint
+$$
+M = \sqrt{(E_1+E_2)^2-(p_{x1}+p_{x2})^2
+-(p_{y1}+p_{y2})^2-(p_{z1}+p_{z2})^2}
+$$
+
+Opposite-charge muon pairs are selected, and their invariant
+masses are calculated independently from the measured energy
+and momentum components.
+
+## Results
+
+![Reconstructed dimuon invariant mass](results/z_mass_histogram.png)
+
+The reconstructed invariant mass distribution exhibits a
+resonance near the established Z boson mass of
+
+$$
+M_Z \approx 91.19\ \mathrm{GeV}/c^2
+$$
+
+The most populated bin is centred at 91.25 GeV/c²,
+consistent with the expected resonance position.
+
+The width of the observed distribution reflects the natural
+decay width of the Z boson, detector resolution and other
+experimental effects.
+
+The supplied invariant masses are used to validate the
+independent reconstruction.
+
+## Dataset
+
+The analysis uses a CMS educational dataset containing
+100,000 dimuon events.
+
+Source: [QuarkNet dimuon dataset](https://github.com/rrandall-canterbury/QuarkNet/blob/main/dimuon100k%20%281%29.csv)
+
+The dataset contains the measured energy, momentum components,
+electric charge and reference invariant mass of each muon pair.
 
 ## Installation
 
-Create and activate a virtual environment:
+Clone the repository:
+
+```bash
+git clone https://github.com/interloper111/z-boson-reconstruction.git
+cd z-boson-reconstruction
+```
+
+Create and activate a Python virtual environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the application and development dependencies:
+Install the project and its dependencies:
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
 
-## Dataset preparation
+Download the dataset:
 
-Download `dimuon100k.csv` from CERN Open Data record 303.
-
-Place it in:
-
-```text
-data/raw/dimuon100k.csv
+```bash
+mkdir -p data/raw
+curl -fL "https://raw.githubusercontent.com/rrandall-canterbury/QuarkNet/main/dimuon100k%20%281%29.csv" -o data/raw/dimuon100k.csv
 ```
 
-## Running the application
+## Running the Analysis
 
 ```bash
 python -m boson.main
 ```
 
-The generated histogram is saved to:
+The reconstructed invariant mass histogram is saved to
+`results/z_mass_histogram.png`.
 
-```text
-results/z_mass_histogram.png
-```
+## Project Structure
 
-## Running tests
+| Module | Responsibility |
+|---|---|
+| `physics.py` | Relativistic invariant mass calculations |
+| `data_loader.py` | CSV loading and validation |
+| `analysis.py` | Event selection and mass reconstruction |
+| `plotting.py` | Scientific visualisation |
+| `main.py` | Application execution |
+| `tests/` | Automated tests |
+
+## Testing and Validation
+
+The project uses pytest to test:
+
+- Invariant mass calculations
+- Lorentz invariance
+- Event selection
+- CSV loading and validation
+- Agreement with supplied reference masses
+
+Run the test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-## Static analysis
+Static code analysis is performed using Pylint:
 
 ```bash
 python -m pylint src/boson
 ```
 
-## Software design
+## Limitations
 
-The application separates data loading, physical calculations, event analysis and plotting.
+The dataset was prepared for educational purposes.
+The reconstructed resonance is consistent with the Z boson
+mass, but a precision measurement would require statistical
+fitting, background modelling and systematic uncertainty
+analysis.
 
-The design addresses the following ISO/IEC 25010:2023 quality characteristics:
+## Future Work
 
-- Maintainability
-- Functional suitability
-- Performance efficiency
-
-The implementation also considers relevant SOLID and GRASP principles.
-
-## Scientific limitations
-
-The dataset was prepared for education and outreach.
-
-The reconstruction identifies a mass-distribution peak associated with Z boson production, but it does not constitute a precision measurement.
-
-The initial implementation does not include a complete background model, detector corrections or systematic uncertainty analysis.
-
-## Future development
-
-Potential extensions include a statistical fit to the Z peak, vectorised reconstruction, uncertainty estimation and comparisons between reconstruction methods.
+- Poisson uncertainties on histogram counts
+- Breit-Wigner resonance fitting
+- Background modelling
+- Estimation of the Z boson mass and statistical uncertainty
