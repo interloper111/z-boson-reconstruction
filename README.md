@@ -73,14 +73,14 @@ electric charge and reference invariant mass of each muon pair.
 
 ## Installation
 
-Clone the repository:
+### Clone the repository:
 
 ```bash
 git clone https://github.com/interloper111/z-boson-reconstruction.git
 cd z-boson-reconstruction
 ```
 
-Create and activate a Python virtual environment:
+### Create and activate a Python virtual environment:
 
 **macOS and Linux**
 
@@ -96,13 +96,13 @@ py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install the project and its dependencies:
+### Install the project and its dependencies:
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
 
-Download the dataset:
+### Download the dataset:
 
 ```bash
 mkdir -p data/raw
