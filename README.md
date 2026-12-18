@@ -153,15 +153,6 @@ python -m pylint src/boson
 
 ## Limitations
 
-The dataset was prepared for educational purposes.
-The reconstructed resonance is consistent with the Z boson
-mass, but a precision measurement would require statistical
-fitting, background modelling and systematic uncertainty
-analysis.
 
 ## Future Work
 
-- Poisson uncertainties on histogram counts
-- Breit-Wigner resonance fitting
-- Background modelling
-- Estimation of the Z boson mass and statistical uncertainty
