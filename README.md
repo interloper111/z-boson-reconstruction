@@ -25,7 +25,7 @@ The invariant mass of a two-particle system is obtained
 from the sum of the individual four-momenta:
 
 $$
-M^2 = (p_1^\mu + p_2^\mu)(p_{1\mu} + p_{2\mu})
+M^2 = (p_1 + p_2)^{\mu}(p_{1} + p_{2})_{\mu}
 $$
 
 Expanding this expression gives
