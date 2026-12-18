@@ -82,9 +82,18 @@ cd z-boson-reconstruction
 
 Create and activate a Python virtual environment:
 
+**macOS and Linux**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+**Windows (PowerShell)**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 Install the project and its dependencies:
